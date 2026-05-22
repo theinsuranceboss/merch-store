@@ -36,7 +36,6 @@ yarn-error.log*
 # vercel
 .vercel
 
-
 # typescript
 *.tsbuildinfo
 next-env.d.ts
@@ -46,9 +45,37 @@ local-*
 *.log
 dev.log
 dev.out.log
+server.log
+
+# Test and prompt files
 test
 prompt
 
-server.log
+# Database
+db/*.db
+db/*.db-journal
+
+# Screenshots
+screenshot-*.png
+
 # Skills directory
 /skills/
+
+# Upload/Download directories
+/upload/
+/download/
+
+# Mini services
+/mini-services/
+
+# Examples
+/examples/
+
+# Z scripts
+/.zscripts/
+
+# Caddy config
+Caddyfile
+
+# Worklog
+worklog.md
