@@ -3,6 +3,12 @@ import { NextResponse } from 'next/server';
 
 export async function GET() {
   try {
+    // Quick check - if products already exist, skip seeding
+    const existingCount = await db.product.count();
+    if (existingCount > 0) {
+      return NextResponse.json({ success: true, results: ['Already seeded'] });
+    }
+
     // Create categories
     const allProducts = await db.category.upsert({
       where: { slug: 'all' },
